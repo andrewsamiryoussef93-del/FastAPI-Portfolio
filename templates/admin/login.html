@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: { extend: {
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            mono: ['"DM Mono"', 'monospace'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          }
+        }}
+      }
+    </script>
+    <style>
+      * { -webkit-font-smoothing: antialiased; }
+      body { font-family: 'DM Sans', sans-serif; background: #0d0d0f; color: #f5f3ef; }
+      input {
+        background: #111113;
+        border: 1px solid #2a2a2e;
+        border-radius: 6px;
+        color: #f5f3ef;
+        padding: 0.75rem 1rem;
+        width: 100%;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.9rem;
+        transition: border-color 0.2s;
+        outline: none;
+      }
+      input:focus { border-color: #e8572a; }
+      input::placeholder { color: #3a3a3e; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="w-full max-w-sm">
+        <!-- Logo / Brand -->
+        <div class="text-center mb-10">
+            <div class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-3">Portfolio CMS</div>
+            <h1 class="font-display text-4xl text-white">Admin Panel</h1>
+        </div>
+
+        <!-- Error messages -->
+        {% if error == 'csrf' %}
+        <div class="mb-6 p-4 rounded-lg border border-red-900 bg-red-900/20">
+            <p class="font-mono text-xs text-red-400">✗ Sessie verlopen of ongeldig beveiligingstoken. Laad de pagina opnieuw en probeer nog eens.</p>
+        </div>
+        {% elif error == 'ratelimit' %}
+        <div class="mb-6 p-4 rounded-lg border border-red-900 bg-red-900/20">
+            <p class="font-mono text-xs text-red-400">✗ Te veel mislukte pogingen. Probeer het over 15 minuten opnieuw.</p>
+        </div>
+        {% elif error %}
+        <div class="mb-6 p-4 rounded-lg border border-red-900 bg-red-900/20">
+            <p class="font-mono text-xs text-red-400">✗ Onjuiste inloggegevens. Probeer opnieuw.</p>
+        </div>
+        {% endif %}
+
+        <!-- Login Form -->
+        <form method="POST" action="/admin/login" class="space-y-4">
+            <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+            <div>
+                <label class="block font-mono text-xs text-gray-500 uppercase tracking-widest mb-2">Username</label>
+                <input type="text" name="username" placeholder="admin" autocomplete="username" required>
+            </div>
+            <div>
+                <label class="block font-mono text-xs text-gray-500 uppercase tracking-widest mb-2">Password</label>
+                <input type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <button type="submit"
+                    class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-medium text-sm rounded-lg transition-colors mt-2">
+                Sign in →
+            </button>
+        </form>
+
+        <p class="mt-8 text-center">
+            <a href="/" class="font-mono text-xs text-gray-600 hover:text-gray-400 transition-colors">← Back to site</a>
+        </p>
+    </div>
+
+</body>
+</html>

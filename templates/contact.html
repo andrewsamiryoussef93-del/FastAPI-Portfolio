@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Contact — Portfolio{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 pt-20 pb-24">
+
+    <div class="max-w-2xl">
+        <p class="font-mono text-xs text-accent uppercase tracking-widest mb-3">Contact</p>
+        <h1 class="font-display text-6xl text-paper mb-4">Let's talk.</h1>
+        <p class="text-xl text-muted font-light leading-relaxed mb-16">
+            Whether it's a project idea, a job opportunity, or just a question —
+            I'm always happy to hear from you.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 max-w-2xl">
+
+        <!-- Email Card -->
+        <a href="mailto:andrewsamiryoussef93@gmail.com" aria-label="Stuur een e-mail naar Andrew"
+           class="group p-8 border border-border rounded-lg card-hover block" data-anim>
+            <div class="text-3xl mb-4">✉️</div>
+            <p class="font-mono text-xs text-muted uppercase tracking-widest mb-1">Email</p>
+            <p class="font-display text-2xl text-paper mb-2">Say hello</p>
+            <p class="text-sm text-muted group-hover:text-accent transition-colors">
+                andrewsamiryoussef93@gmail.com ↗
+            </p>
+        </a>
+
+        {# LinkedIn: uitgeschakeld — zet op true om de kaart weer te tonen #}
+        {% if false %}
+        <!-- LinkedIn Card -->
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profiel"
+           class="group p-8 border border-border rounded-lg card-hover block" data-anim>
+            <div class="text-3xl mb-4">💼</div>
+            <p class="font-mono text-xs text-muted uppercase tracking-widest mb-1">LinkedIn</p>
+            <p class="font-display text-2xl text-paper mb-2">Connect</p>
+            <p class="text-sm text-muted group-hover:text-accent transition-colors">
+                linkedin.com/in/yourprofile ↗
+            </p>
+        </a>
+        {% endif %}
+
+        <!-- GitHub Card -->
+        <a href="https://github.com/andrewsamiryoussef93-del" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profiel"
+           class="group p-8 border border-border rounded-lg card-hover block" data-anim>
+            <div class="text-3xl mb-4">💻</div>
+            <p class="font-mono text-xs text-muted uppercase tracking-widest mb-1">GitHub</p>
+            <p class="font-display text-2xl text-paper mb-2">See the code</p>
+            <p class="text-sm text-muted group-hover:text-accent transition-colors">
+                github.com/andrewsamiryoussef93-del ↗
+            </p>
+        </a>
+
+        {# Resume / "My background": uitgeschakeld — zet op true om de kaart weer te tonen #}
+        {% if false %}
+        <!-- CV Card -->
+        <div class="group p-8 border border-border rounded-lg card-hover cursor-default" data-anim>
+            <div class="text-3xl mb-4">📄</div>
+            <p class="font-mono text-xs text-muted uppercase tracking-widest mb-1">Resume / CV</p>
+            <p class="font-display text-2xl text-paper mb-2">My background</p>
+            <p class="text-sm text-muted">Available on request</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Response time note -->
+    <p class="mt-12 font-mono text-xs text-muted max-w-sm">
+        → I typically respond within 24–48 hours.
+    </p>
+</div>
+
+<script>setTimeout(()=>{const o=new IntersectionObserver(e=>{e.forEach((t,i)=>{t.isIntersecting&&(setTimeout(()=>t.target.classList.add("visible"),100*i),o.unobserve(t.target))})},{threshold:.1});document.querySelectorAll("[data-anim]").forEach(e=>o.observe(e))},50);</script>
+{% endblock %}

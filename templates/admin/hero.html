@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero — Portfolio CMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: { extend: {
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            mono: ['"DM Mono"', 'monospace'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          }
+        }}
+      }
+    </script>
+    <style>
+      * { -webkit-font-smoothing: antialiased; }
+      body { font-family: 'DM Sans', sans-serif; background: #0d0d0f; color: #f5f3ef; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="border-b border-gray-800 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="/admin" class="font-mono text-xs text-gray-500 hover:text-white transition-colors">← Dashboard</a>
+                <span class="text-gray-700">/</span>
+                <span class="font-mono text-xs text-white">Hero</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-gray-500 hover:text-white transition-colors">View site ↗</a>
+                <a href="/admin/logout" class="font-mono text-xs text-gray-500 hover:text-red-400 transition-colors">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="border-b border-gray-800 bg-[#0a0a0c]" aria-label="CMS sections">
+        <div class="max-w-6xl mx-auto px-6 py-2.5 flex flex-wrap items-center gap-1">
+            <a href="/admin"
+               class="px-3 py-1.5 rounded-md text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800/80 transition-colors">
+                Dashboard
+            </a>
+            <a href="/admin/hero"
+               class="px-3 py-1.5 rounded-md text-sm font-medium bg-orange-500/20 text-orange-200 border border-orange-500/40">
+                Hero
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-10">
+        <h1 class="font-display text-4xl text-white mb-2">Homepage hero</h1>
+        <p class="text-gray-500 text-sm mb-8">Upload foto’s voor de carousel (max. 5 MB; JPG, PNG, WebP, GIF). Ze worden opgeslagen onder <span class="font-mono text-gray-400">static/uploads/hero/</span>.</p>
+
+        <div class="border border-gray-800 rounded-lg p-6 mb-10">
+            <form method="post" action="/admin/hero/upload" enctype="multipart/form-data" class="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
+                <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+                <div class="flex-1 w-full">
+                    <label class="block font-mono text-xs text-gray-500 mb-2">Afbeelding</label>
+                    <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required
+                           class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-orange-600 file:text-white file:cursor-pointer hover:file:bg-orange-700">
+                </div>
+                <button type="submit" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium rounded-lg transition-colors shrink-0">
+                    Upload
+                </button>
+            </form>
+        </div>
+
+        <p class="font-mono text-xs text-accent uppercase tracking-widest mb-4">Huidige foto’s</p>
+        {% if hero_images %}
+        <div class="border border-gray-800 rounded-lg overflow-hidden divide-y divide-gray-800">
+            {% for img in hero_images %}
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-[#111113]">
+                <div class="w-full sm:w-36 h-24 rounded overflow-hidden border border-gray-800 shrink-0 bg-black">
+                    <img src="{{ img.image_path }}" alt="Preview van hero-carousel afbeelding {{ loop.index }}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-mono text-xs text-gray-500 mb-1">order {{ img.order }} · id {{ img.id }}</p>
+                    <p class="font-mono text-sm text-gray-300 truncate">{{ img.image_path }}</p>
+                </div>
+                <form method="post" action="/admin/hero/{{ img.id }}/delete" class="shrink-0"
+                      onsubmit="return confirm('Verwijderen?');">
+                    <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+                    <button type="submit" class="px-4 py-2 text-sm border border-red-900 text-red-400 hover:bg-red-950/50 rounded-lg transition-colors">
+                        Verwijderen
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-gray-500 text-sm border border-dashed border-gray-800 rounded-lg p-8 text-center">Nog geen foto’s.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

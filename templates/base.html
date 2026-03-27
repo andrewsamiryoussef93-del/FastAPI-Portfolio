@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta -->
+    <title>{% block title %}Andrew | Back-end Python & FastAPI Developer{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Back-end Python and FastAPI developer portfolio with scalable APIs, secure web apps, and production-ready software projects.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}Python developer, FastAPI developer, back-end developer, API development, SQLAlchemy, portfolio{% endblock %}">
+    <meta name="author" content="Andrew">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{% block canonical %}https://yoursite.com{% endblock %}">
+
+    <!-- Open Graph (LinkedIn, Facebook previews) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Andrew — Portfolio">
+    <meta property="og:title" content="{% block og_title %}{% block _title %}Andrew | Back-end Python & FastAPI Developer{% endblock %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Back-end Python and FastAPI developer portfolio with scalable APIs and clean, reliable architecture.{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://yoursite.com/static/og-image.png{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}https://yoursite.com{% endblock %}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block tw_title %}Portfolio{% endblock %}">
+    <meta name="twitter:description" content="{% block tw_description %}A developer portfolio.{% endblock %}">
+    <meta name="twitter:image" content="{% block tw_image %}https://yoursite.com/static/og-image.png{% endblock %}">
+
+    <!-- Favicon (vervang met jouw eigen favicon) -->
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="shortcut icon" href="/static/favicon.svg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts: Editorial serif + monospace accent -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"DM Serif Display"', 'serif'],
+              mono: ['"DM Mono"', 'monospace'],
+              sans: ['"DM Sans"', 'sans-serif'],
+            },
+            colors: {
+              ink: '#0d0d0f',
+              paper: '#f5f3ef',
+              accent: '#e8572a',
+              muted: '#cbd5e1',
+              border: '#2a2a2e',
+            },
+            animation: {
+              'fade-up': 'fadeUp 0.6s ease forwards',
+            },
+            keyframes: {
+              fadeUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      * { -webkit-font-smoothing: antialiased; }
+      body { background-color: #0d0d0f; color: #f5f3ef; font-family: 'DM Sans', sans-serif; }
+
+      .nav-link { position: relative; }
+      .nav-link::after {
+        content: ''; position: absolute; bottom: -2px; left: 0;
+        width: 0; height: 1px; background: #e8572a;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after { width: 100%; }
+
+      /* Markdown content styling */
+      .prose-dark h2 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin: 2rem 0 1rem; color: #f5f3ef; }
+      .prose-dark h3 { font-size: 1.1rem; font-weight: 500; margin: 1.5rem 0 0.5rem; color: #f5f3ef; }
+      .prose-dark p { margin-bottom: 1rem; color: #c8c6c2; line-height: 1.8; }
+      .prose-dark ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #c8c6c2; }
+      .prose-dark li { margin-bottom: 0.25rem; line-height: 1.7; }
+      .prose-dark strong { color: #f5f3ef; font-weight: 500; }
+      .prose-dark code { font-family: 'DM Mono', monospace; font-size: 0.85em; background: #1a1a1e; padding: 0.15em 0.4em; border-radius: 3px; color: #e8572a; }
+      .prose-dark pre { background: #1a1a1e; padding: 1.5rem; border-radius: 8px; overflow-x: auto; margin: 1.5rem 0; border: 1px solid #2a2a2e; }
+      .prose-dark pre code { background: none; padding: 0; color: #c8c6c2; font-size: 0.9rem; }
+
+      .tag {
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid #2a2a2e;
+        border-radius: 3px;
+        color: #cbd5e1;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .card-hover {
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+        border-color: #e8572a !important;
+      }
+
+      .btn-primary {
+        background: #e8572a;
+        color: #f5f3ef;
+        padding: 0.65rem 1.5rem;
+        border-radius: 4px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: background 0.2s ease, transform 0.1s ease;
+        display: inline-block;
+      }
+      .btn-primary:hover { background: #d04820; transform: translateY(-1px); }
+
+      .btn-ghost {
+        border: 1px solid #2a2a2e;
+        color: #f5f3ef;
+        padding: 0.65rem 1.5rem;
+        border-radius: 4px;
+        font-weight: 400;
+        font-size: 0.9rem;
+        transition: border-color 0.2s ease, color 0.2s ease;
+        display: inline-block;
+      }
+      .btn-ghost:hover { border-color: #f5f3ef; }
+
+      [data-anim] { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      [data-anim].visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 border-b border-border" style="background: rgba(13,13,15,0.9); backdrop-filter: blur(12px);">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" aria-label="Go to homepage" class="font-display text-xl text-accent hover:text-accent transition-colors">
+                Andrew
+            </a>
+            <div class="flex items-center gap-8">
+                <a href="/" aria-label="Open home page" class="nav-link text-sm text-muted hover:text-paper transition-colors">Home</a>
+                <a href="/projects" aria-label="Open projects page" class="nav-link text-sm text-muted hover:text-paper transition-colors">Projects</a>
+                <a href="/contact" aria-label="Open contact page" class="nav-link text-sm text-muted hover:text-paper transition-colors">Get in touch</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 pt-16">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border mt-24">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+            <span class="font-mono text-xs text-muted">Built with FastAPI + SQLite</span>
+            <div class="flex gap-6">
+                <a href="/admin" aria-label="Open admin login" class="font-mono text-xs text-muted hover:text-paper transition-colors">admin ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll animation observer -->
+    <script>const observer=new IntersectionObserver(e=>{e.forEach((e,t)=>{e.isIntersecting&&setTimeout(()=>e.target.classList.add("visible"),80*t)})},{threshold:.1});document.querySelectorAll("[data-anim]").forEach(e=>observer.observe(e));</script>
+    <script>document.querySelectorAll("a, button").forEach(e=>{if(e.getAttribute("aria-label"))return;const t=(e.textContent||"").replace(/\s+/g," ").trim();t&&e.setAttribute("aria-label",t)});</script>
+</body>
+</html>

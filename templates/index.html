@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Andrew | Back-end Developer & Python FastAPI Expert{% endblock %}
+{% block meta_description %}Back-end Developer and Python FastAPI Expert building secure APIs and high-performance web applications. Explore portfolio projects and case studies.{% endblock %}
+{% block meta_keywords %}Back-end Developer, Python Expert, FastAPI Developer, API Engineer, SQLAlchemy, Portfolio{% endblock %}
+{% block og_title %}Andrew | Back-end Developer & Python FastAPI Expert{% endblock %}
+{% block og_description %}Back-end Developer and Python FastAPI Expert building secure, scalable APIs and web apps.{% endblock %}
+{% block og_image %}https://yoursite.com/static/hero_car_1.jpg{% endblock %}
+{% block tw_title %}Andrew | Back-end Developer & Python FastAPI Expert{% endblock %}
+{% block tw_description %}Back-end developer building clean, purposeful software.{% endblock %}
+
+{% block content %}
+
+<style>.hero-carousel{position:relative;width:100%;aspect-ratio:4/3;max-height:min(52vh,28rem);border-radius:.75rem;overflow:hidden;border:1px solid #2a2a2e;background:#111113}.hero-carousel__slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease-in-out;z-index:0}.hero-carousel__slide.is-active{opacity:1;z-index:1}</style>
+
+<!-- Hero Section -->
+<section class="relative max-w-6xl mx-auto px-6 pt-24 pb-20">
+    <div class="grid lg:grid-cols-2 gap-10 xl:gap-14 items-start">
+        <div class="max-w-xl lg:max-w-none">
+            <!-- Status badge -->
+            <div class="inline-flex items-center gap-2 mb-8 px-3 py-1.5 border border-border rounded-full">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="font-mono text-xs text-muted">Available for work</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display text-6xl md:text-8xl text-paper leading-none mb-6" style="animation: fadeUp 0.7s ease forwards;">
+                Back-end Developer<br>
+                <span class="text-accent italic">Python & FastAPI Expert</span>
+            </h1>
+
+            <p class="text-xl text-paper font-light leading-relaxed mb-10 max-w-xl" style="animation: fadeUp 0.7s 0.15s ease forwards; opacity: 1;">
+                I am a dedicated Back-end Developer passionate about building robust, secure, and efficient web applications.
+                Specializing in Python and the FastAPI ecosystem, I focus on creating scalable architectures, clean code, and high-performance APIs.
+            </p>
+
+            <div class="flex gap-4 flex-wrap" style="animation: fadeUp 0.7s 0.3s ease forwards; opacity: 0;">
+                <a href="/projects" aria-label="View my projects" class="btn-primary">View my work →</a>
+                <a href="/contact" aria-label="Contact Andrew" class="btn-ghost">Get in touch</a>
+            </div>
+        </div>
+
+        <div class="w-full lg:pt-2 xl:pt-4">
+            {% if hero_image_paths %}
+            <div class="hero-carousel" id="hero-carousel">
+                {% for image_path in hero_image_paths %}
+                <img class="hero-carousel__slide{% if loop.first %} is-active{% endif %}"
+                     src="{{ image_path }}?v={{ hero_timestamp }}" alt="Hero carousel image showing Andrew's back-end development work in Python and FastAPI" width="900" height="700"
+                     loading="lazy" decoding="async">
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="hero-carousel" id="hero-carousel">
+                <img class="hero-carousel__slide is-active" src="/static/hero_car_1.jpg?v={{ hero_timestamp }}" alt="Hero image 1 of Andrew's Python and FastAPI developer portfolio" width="900" height="700" loading="lazy" decoding="async">
+                <img class="hero-carousel__slide" src="/static/hero_car_2.jpg?v={{ hero_timestamp }}" alt="Hero image 2 of Andrew's back-end developer portfolio" width="900" height="700" loading="lazy" decoding="async">
+                <img class="hero-carousel__slide" src="/static/hero_car_3.jpg?v={{ hero_timestamp }}" alt="Hero image 3 of Andrew's API engineering portfolio" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Divider -->
+<div class="max-w-6xl mx-auto px-6">
+    <div class="border-t border-border"></div>
+</div>
+
+<!-- Projects Section -->
+<section class="max-w-6xl mx-auto px-6 py-20">
+    <div class="flex items-baseline justify-between mb-12">
+        <div>
+            <p class="font-mono text-xs text-accent uppercase tracking-widest mb-2">Selected Work</p>
+            <h2 class="font-display text-4xl text-paper">Python & FastAPI Projects</h2>
+        </div>
+        <a href="/projects" aria-label="Bekijk alle projecten" class="text-sm text-muted hover:text-paper transition-colors hidden sm:block">
+            View all →
+        </a>
+    </div>
+
+    {% if projects %}
+    <div class="grid md:grid-cols-3 gap-6">
+        {% for project in projects %}
+        <a href="/projects/{{ project.id }}"
+           class="block p-6 border border-border rounded-lg card-hover"
+           data-anim>
+
+            {% if project.image_url %}
+            <div class="mb-4 rounded overflow-hidden aspect-video bg-border">
+                <img src="{{ project.image_url|prefer_webp }}" alt="{{ project.title }} project screenshot by Andrew" class="w-full h-full object-cover opacity-80" loading="lazy" decoding="async" width="400" height="300">
+            </div>
+            {% else %}
+            <div class="mb-4 rounded aspect-video flex items-center justify-center" style="background: #1a1a1e;">
+                <span class="font-mono text-2xl text-border">{ }</span>
+            </div>
+            {% endif %}
+
+            <div class="flex items-start justify-between gap-2 mb-3">
+                <h3 class="font-display text-xl text-paper">{{ project.title }}</h3>
+                <span class="text-muted text-xl mt-0.5 shrink-0">↗</span>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed mb-4">{{ project.excerpt }}</p>
+
+            <div class="flex flex-wrap gap-2">
+                {% for tech in project.tech_list[:3] %}
+                <span class="tag">{{ tech }}</span>
+                {% endfor %}
+                {% if project.tech_list|length > 3 %}
+                <span class="tag">+{{ project.tech_list|length - 3 }}</span>
+                {% endif %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="border border-border rounded-lg p-12 text-center">
+        <p class="text-muted">No projects yet. <a href="/admin" class="text-accent hover:underline">Add one →</a></p>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Skills / About Strip -->
+<section class="border-y border-border py-16">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-10">
+            <div data-anim>
+                <p class="font-mono text-xs text-accent uppercase tracking-widest mb-3">Back-end</p>
+                <p class="text-muted text-sm leading-relaxed">Python, FastAPI, Django, REST APIs, PostgreSQL, SQLite</p>
+            </div>
+            <div data-anim>
+                <p class="font-mono text-xs text-accent uppercase tracking-widest mb-3">Front-end</p>
+                <p class="text-muted text-sm leading-relaxed">HTML, CSS, Tailwind, JavaScript, Jinja2 templates</p>
+            </div>
+            <div data-anim>
+                <p class="font-mono text-xs text-accent uppercase tracking-widest mb-3">Tools</p>
+                <p class="text-muted text-sm leading-relaxed">Git, Docker, Linux, VS Code, Postman, SQLite Browser</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="max-w-6xl mx-auto px-6 py-24 text-center">
+    <h2 class="font-display text-5xl text-paper mb-4" data-anim>Let's build your next Python back-end project.</h2>
+    <p class="text-muted mb-8 max-w-md mx-auto" data-anim>
+        Open to freelance projects, collaborations, and full-time opportunities.
+    </p>
+    <a href="/contact" aria-label="Start a conversation via contact page" class="btn-primary" data-anim>Start a conversation →</a>
+</section>
+
+<script>(()=>{var r=document.getElementById("hero-carousel");if(!r)return;var s=r.querySelectorAll(".hero-carousel__slide");if(!s.length)return;var i=0;setInterval(function(){s[i].classList.remove("is-active");i=(i+1)%s.length;s[i].classList.add("is-active")},2e3)})();</script>
+<script>setTimeout(()=>{const o=new IntersectionObserver(e=>{e.forEach((t,i)=>{t.isIntersecting&&(setTimeout(()=>t.target.classList.add("visible"),100*i),o.unobserve(t.target))})},{threshold:.15});document.querySelectorAll("[data-anim]").forEach(e=>o.observe(e))},100);</script>
+{% endblock %}

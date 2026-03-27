@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Portfolio CMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: { extend: {
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            mono: ['"DM Mono"', 'monospace'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          }
+        }}
+      }
+    </script>
+    <style>
+      * { -webkit-font-smoothing: antialiased; }
+      body { font-family: 'DM Sans', sans-serif; background: #0d0d0f; color: #f5f3ef; }
+      .admin-row:hover { background: #111113; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Admin Nav -->
+    <header class="border-b border-gray-800 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <span class="font-mono text-xs text-gray-500">CMS</span>
+                <span class="text-gray-700">/</span>
+                <span class="font-mono text-xs text-white">Dashboard</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="/admin/hero" class="font-mono text-xs text-orange-400/90 hover:text-orange-300 transition-colors">
+                    Hero
+                </a>
+                <a href="/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-gray-500 hover:text-white transition-colors">
+                    View site ↗
+                </a>
+                <a href="/admin/logout" class="font-mono text-xs text-gray-500 hover:text-red-400 transition-colors">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CMS-menu: altijd zichtbaar -->
+    <nav class="border-b border-gray-800 bg-[#0a0a0c]" aria-label="CMS sections">
+        <div class="max-w-6xl mx-auto px-6 py-2.5 flex flex-wrap items-center gap-1">
+            <a href="/admin"
+               class="px-3 py-1.5 rounded-md text-sm font-medium bg-orange-500/20 text-orange-200 border border-orange-500/40">
+                Dashboard
+            </a>
+            <a href="/admin/hero"
+               class="px-3 py-1.5 rounded-md text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800/80 transition-colors">
+                Hero
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-10">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+            <div>
+                <h1 class="font-display text-4xl text-white mb-1">Projects</h1>
+                <p class="text-gray-500 text-sm">{{ projects|length }} project{% if projects|length != 1 %}s{% endif %} in your portfolio</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="/admin/hero"
+                   class="inline-flex items-center justify-center px-5 py-2.5 border border-orange-500/60 bg-orange-500/10 hover:bg-orange-500/20 text-orange-300 text-sm font-medium rounded-lg transition-colors">
+                    Hero — homepage carousel
+                </a>
+                <a href="/admin/projects/new"
+                   class="inline-flex items-center justify-center px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium rounded-lg transition-colors">
+                    + New Project
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="grid grid-cols-3 gap-4 mb-10">
+            <div class="p-5 border border-gray-800 rounded-lg">
+                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1">Total</p>
+                <p class="font-display text-3xl text-white">{{ projects|length }}</p>
+            </div>
+            <div class="p-5 border border-gray-800 rounded-lg">
+                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1">Featured</p>
+                <p class="font-display text-3xl text-white">{{ projects|selectattr('is_featured')|list|length }}</p>
+            </div>
+            <div class="p-5 border border-gray-800 rounded-lg">
+                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1">With Demo</p>
+                <p class="font-display text-3xl text-white">{{ projects|selectattr('live_link')|list|length }}</p>
+            </div>
+        </div>
+
+        <!-- Projects Table -->
+        {% if projects %}
+        <div class="border border-gray-800 rounded-lg overflow-hidden">
+
+            <!-- Table header -->
+            <div class="grid grid-cols-12 px-5 py-3 border-b border-gray-800 bg-black/30">
+                <div class="col-span-4 font-mono text-xs text-gray-500 uppercase tracking-widest">Title</div>
+                <div class="col-span-3 font-mono text-xs text-gray-500 uppercase tracking-widest hidden md:block">Tech Stack</div>
+                <div class="col-span-2 font-mono text-xs text-gray-500 uppercase tracking-widest hidden md:block">Status</div>
+                <div class="col-span-3 font-mono text-xs text-gray-500 uppercase tracking-widest text-right">Actions</div>
+            </div>
+
+            <!-- Table rows -->
+            {% for project in projects %}
+            <div class="admin-row grid grid-cols-12 items-center px-5 py-4 border-b border-gray-800 last:border-0 transition-colors">
+
+                <!-- Title -->
+                <div class="col-span-6 md:col-span-4">
+                    <a href="/projects/{{ project.id }}" target="_blank" rel="noopener noreferrer"
+                       class="font-medium text-white hover:text-orange-400 transition-colors">
+                        {{ project.title }}
+                    </a>
+                    <p class="font-mono text-xs text-gray-600 mt-0.5">/projects/{{ project.id }}</p>
+                </div>
+
+                <!-- Tech (hidden on mobile) -->
+                <div class="col-span-3 hidden md:block">
+                    <p class="font-mono text-xs text-gray-500 truncate">
+                        {{ project.tech_list[:2]|join(', ') }}{% if project.tech_list|length > 2 %} +{{ project.tech_list|length - 2 }}{% endif %}
+                    </p>
+                </div>
+
+                <!-- Status (hidden on mobile) -->
+                <div class="col-span-2 hidden md:block">
+                    {% if project.is_featured %}
+                    <span class="font-mono text-xs text-orange-500">★ Featured</span>
+                    {% else %}
+                    <span class="font-mono text-xs text-gray-600">Standard</span>
+                    {% endif %}
+                </div>
+
+                <!-- Actions -->
+                <div class="col-span-6 md:col-span-3 flex items-center justify-end gap-3">
+                    <a href="/admin/projects/{{ project.id }}/edit"
+                       class="font-mono text-xs text-gray-400 hover:text-white transition-colors">
+                        Edit
+                    </a>
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer"
+                       class="font-mono text-xs text-gray-600 hover:text-gray-400 transition-colors">
+                        GitHub
+                    </a>
+                    {% endif %}
+                    <form method="POST" action="/admin/projects/{{ project.id }}/delete"
+                          onsubmit="return confirm('Delete \'{{ project.title }}\'? This cannot be undone.')">
+                        <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+                        <button type="submit" class="font-mono text-xs text-red-800 hover:text-red-400 transition-colors">
+                            Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="border border-gray-800 rounded-lg p-16 text-center">
+            <div class="font-mono text-4xl text-gray-800 mb-4">{ }</div>
+            <h2 class="font-display text-2xl text-white mb-2">No projects yet</h2>
+            <p class="text-gray-500 mb-6 text-sm">Create your first project to get started.</p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="/admin/projects/new" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium rounded-lg transition-colors">
+                    + Create First Project
+                </a>
+                <a href="/admin/hero" class="px-5 py-2.5 border border-orange-500/50 text-orange-300 hover:bg-orange-500/10 text-sm font-medium rounded-lg transition-colors">
+                    Hero — homepage
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if action == 'create' %}New Project{% else %}Edit: {{ project.title }}{% endif %} — CMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: { extend: {
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            mono: ['"DM Mono"', 'monospace'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          }
+        }}
+      }
+    </script>
+    <style>
+      * { -webkit-font-smoothing: antialiased; }
+      body { font-family: 'DM Sans', sans-serif; background: #0d0d0f; color: #f5f3ef; }
+
+      label { display: block; font-family: 'DM Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #6b6b6b; margin-bottom: 0.4rem; }
+
+      input[type="text"], input[type="number"], input[type="url"], textarea {
+        background: #111113;
+        border: 1px solid #2a2a2e;
+        border-radius: 6px;
+        color: #f5f3ef;
+        padding: 0.75rem 1rem;
+        width: 100%;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem;
+        transition: border-color 0.2s;
+        outline: none;
+      }
+      input:focus, textarea:focus { border-color: #e8572a; }
+      input::placeholder, textarea::placeholder { color: #3a3a3e; }
+      textarea { resize: vertical; min-height: 200px; font-family: 'DM Mono', monospace; font-size: 0.85rem; line-height: 1.7; }
+
+      .hint { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #4a4a4e; margin-top: 0.35rem; }
+
+      .form-section { border: 1px solid #2a2a2e; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+      .form-section-title { font-family: 'DM Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #e8572a; margin-bottom: 1.25rem; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Admin Nav -->
+    <header class="border-b border-gray-800 px-6 py-4">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="/admin" class="font-mono text-xs text-gray-500 hover:text-white transition-colors">← Dashboard</a>
+                <span class="text-gray-700">/</span>
+                <span class="font-mono text-xs text-white">
+                    {% if action == 'create' %}New Project{% else %}Edit Project{% endif %}
+                </span>
+            </div>
+            <a href="/admin/logout" class="font-mono text-xs text-gray-500 hover:text-red-400 transition-colors">Logout</a>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-10">
+
+        <!-- Page Title -->
+        <h1 class="font-display text-4xl text-white mb-8">
+            {% if action == 'create' %}
+                Add New Project
+            {% else %}
+                Edit: {{ project.title }}
+            {% endif %}
+        </h1>
+
+        <!-- Form -->
+        <form method="POST"
+              action="{% if action == 'create' %}/admin/projects/new{% else %}/admin/projects/{{ project.id }}/edit{% endif %}">
+            <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+
+            <div class="grid lg:grid-cols-3 gap-6">
+
+                <!-- Left Column (main fields) -->
+                <div class="lg:col-span-2 space-y-6">
+
+                    <!-- Basics -->
+                    <div class="form-section">
+                        <p class="form-section-title">Project Info</p>
+                        <div class="space-y-5">
+                            <div>
+                                <label>Title *</label>
+                                <input type="text" name="title" required
+                                       placeholder="My Awesome Project"
+                                       value="{{ project.title if project else '' }}">
+                            </div>
+                            <div>
+                                <label>Full Description * (Markdown supported)</label>
+                                <textarea name="description" required
+                                          placeholder="## Overview&#10;&#10;Describe your project in detail. You can use **bold**, # headings, and `code`.">{{ project.description if project else '' }}</textarea>
+                                <p class="hint">Use Markdown: ## headings, **bold**, `code`, - lists, etc.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tech Stack -->
+                    <div class="form-section">
+                        <p class="form-section-title">Tech Stack</p>
+                        <div>
+                            <label>Technologies Used *</label>
+                            <input type="text" name="tech_stack" required
+                                   placeholder="Python, FastAPI, SQLite, Tailwind CSS"
+                                   value="{{ project.tech_stack if project else '' }}">
+                            <p class="hint">Comma-separated. E.g. "Python, FastAPI, PostgreSQL, Docker"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (meta) -->
+                <div class="space-y-6">
+
+                    <!-- Links -->
+                    <div class="form-section">
+                        <p class="form-section-title">Links</p>
+                        <div class="space-y-4">
+                            <div>
+                                <label>GitHub URL</label>
+                                <input type="url" name="github_link"
+                                       placeholder="https://github.com/you/repo"
+                                       value="{{ project.github_link if project and project.github_link else '' }}">
+                            </div>
+                            <div>
+                                <label>Live Demo URL</label>
+                                <input type="url" name="live_link"
+                                       placeholder="https://yourproject.com"
+                                       value="{{ project.live_link if project and project.live_link else '' }}">
+                            </div>
+                            <div>
+                                <label>Cover Image URL</label>
+                                <input type="url" name="image_url"
+                                       placeholder="https://images.unsplash.com/..."
+                                       value="{{ project.image_url if project and project.image_url else '' }}">
+                                <p class="hint">Paste a direct image URL</p>
+                            </div>
+                            <div>
+                                <label>Extra afbeeldingen (komma-gescheiden)</label>
+                                <input type="text" name="extra_images"
+                                       placeholder="/static/clippie1.png, /static/clippie2.png, https://..."
+                                       value="{{ project.extra_images if project and project.extra_images else '' }}">
+                                <p class="hint">Meerdere paden of URL’s, gescheiden door komma’s.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings -->
+                    <div class="form-section">
+                        <p class="form-section-title">Settings</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" name="is_featured" id="is_featured"
+                                       class="w-4 h-4 accent-orange-500"
+                                       {% if project and project.is_featured %}checked{% endif %}>
+                                <label for="is_featured" class="!mb-0 normal-case text-sm text-gray-300 cursor-pointer">
+                                    Show on homepage (Featured)
+                                </label>
+                            </div>
+                            <div>
+                                <label>Display Order</label>
+                                <input type="number" name="display_order" min="0"
+                                       placeholder="0"
+                                       value="{{ project.display_order if project else '0' }}">
+                                <p class="hint">Lower number = shown first</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="space-y-3">
+                        <button type="submit"
+                                class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-medium text-sm rounded-lg transition-colors">
+                            {% if action == 'create' %}Create Project →{% else %}Save Changes →{% endif %}
+                        </button>
+                        <a href="/admin"
+                           class="block w-full py-3 text-center border border-gray-700 hover:border-gray-500 text-gray-400 hover:text-white text-sm rounded-lg transition-colors">
+                            Cancel
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </main>
+</body>
+</html>

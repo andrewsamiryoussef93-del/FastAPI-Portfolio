@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Python & FastAPI Projects | Andrew Portfolio{% endblock %}
+{% block meta_description %}Browse Python and FastAPI projects by back-end developer Andrew: APIs, web apps, data tools, and production-focused software case studies.{% endblock %}
+{% block meta_keywords %}Python projects, FastAPI projects, back-end developer portfolio, API case studies{% endblock %}
+{% block og_title %}Python & FastAPI Projects | Andrew Portfolio{% endblock %}
+{% block og_description %}Explore back-end projects built with Python, FastAPI, and modern API architecture.{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 pt-20 pb-24">
+
+    <!-- Page Header -->
+    <div class="mb-12">
+        <p class="font-mono text-xs text-accent uppercase tracking-widest mb-3">Work</p>
+        <h1 class="font-display text-6xl text-paper mb-4">Back-end Developer Projects in Python & FastAPI</h1>
+        <p class="text-muted max-w-lg">
+            A collection of things I've built — side projects, experiments,
+            and tools I use myself.
+        </p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="mb-10 flex flex-col sm:flex-row gap-3">
+        <!-- Search input -->
+        <div class="relative flex-1">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 font-mono text-xs text-muted">$</span>
+            <input
+                type="text"
+                id="search"
+                placeholder="search projects..."
+                class="w-full pl-8 pr-4 py-3 font-mono text-sm border border-border rounded-lg focus:outline-none focus:border-accent transition-colors"
+                style="background: #111113; color: #f5f3ef;"
+                autocomplete="off"
+            >
+        </div>
+
+        <!-- Tech filter buttons -->
+        <div id="filter-bar" class="flex flex-wrap gap-2 items-center">
+            <button
+                data-filter="all"
+                class="filter-btn active font-mono text-xs px-3 py-2 rounded border border-accent text-accent transition-all"
+            >All</button>
+        </div>
+    </div>
+
+    <!-- No results message -->
+    <div id="no-results" class="hidden border border-border rounded-lg p-12 text-center mb-8">
+        <p class="font-mono text-sm text-muted">No projects match your search.</p>
+    </div>
+
+    {% if projects %}
+    <!-- Project Count -->
+    <div id="count-bar" class="mb-8 flex items-center gap-3">
+        <div class="h-px flex-1 bg-border"></div>
+        <span id="count-label" class="font-mono text-xs text-muted">{{ projects|length }} project{% if projects|length != 1 %}s{% endif %}</span>
+        <div class="h-px flex-1 bg-border"></div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for project in projects %}
+        <a href="/projects/{{ project.id }}"
+           class="project-card block p-6 border border-border rounded-lg card-hover group"
+           data-anim style="transition-delay: {{ loop.index0 * 60 }}ms;"
+           data-title="{{ project.title | lower }}"
+           data-summary="{{ project.excerpt | lower }}"
+           data-tech="{{ project.tech_stack | lower }}">
+
+            <!-- Image / Placeholder -->
+            {% if project.image_url %}
+            <div class="mb-5 rounded overflow-hidden aspect-video">
+                <img src="{{ project.image_url|prefer_webp }}" alt="{{ project.title }} project preview by Andrew" loading="lazy" decoding="async" width="400" height="300"
+                     class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            {% else %}
+            <div class="mb-5 rounded aspect-video flex items-center justify-center" style="background: #111113;">
+                <span class="font-mono text-4xl text-border group-hover:text-accent transition-colors duration-300">{ }</span>
+            </div>
+            {% endif %}
+
+            <!-- Featured badge -->
+            {% if project.is_featured %}
+            <div class="mb-3">
+                <span class="font-mono text-xs text-accent uppercase tracking-widest">★ Featured</span>
+            </div>
+            {% endif %}
+
+            <!-- Title + arrow -->
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-display text-xl text-paper leading-tight">{{ project.title }} - Python/FastAPI Project</h2>
+                <span class="text-muted group-hover:text-accent transition-colors mt-1 shrink-0">↗</span>
+            </div>
+
+            <!-- Summary -->
+            <p class="text-sm text-muted leading-relaxed mb-5">{{ project.excerpt }}</p>
+
+            <!-- Tech stack tags -->
+            <div class="flex flex-wrap gap-1.5">
+                {% for tech in project.tech_list %}
+                <span class="tag">{{ tech }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Links -->
+            {% if project.github_link or project.live_link %}
+            <div class="mt-5 pt-4 border-t border-border flex gap-4">
+                {% if project.github_link %}
+                <span class="font-mono text-xs text-muted group-hover:text-paper transition-colors">GitHub ↗</span>
+                {% endif %}
+                {% if project.live_link %}
+                <span class="font-mono text-xs text-muted group-hover:text-paper transition-colors">Live Demo ↗</span>
+                {% endif %}
+            </div>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="border border-border rounded-lg p-20 text-center">
+        <div class="font-mono text-5xl text-border mb-6">{ }</div>
+        <h2 class="font-display text-2xl text-paper mb-2">No projects yet</h2>
+        <p class="text-muted mb-6">Add your first project via the admin panel.</p>
+        <a href="/admin" class="btn-primary">Open CMS →</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>setTimeout(()=>{const o=new IntersectionObserver(e=>{e.forEach(t=>{t.isIntersecting&&(t.target.classList.add("visible"),o.unobserve(t.target))})},{threshold:.1});document.querySelectorAll("[data-anim]").forEach(e=>o.observe(e))},50);const cards=Array.from(document.querySelectorAll(".project-card")),allTechs=new Set;cards.forEach(e=>{e.dataset.tech.split(",").forEach(t=>{const o=t.trim();o&&allTechs.add(o.charAt(0).toUpperCase()+o.slice(1))})});const filterBar=document.getElementById("filter-bar");[...allTechs].sort().forEach(e=>{const t=document.createElement("button");t.dataset.filter=e.toLowerCase(),t.textContent=e,t.className="filter-btn font-mono text-xs px-3 py-2 rounded border border-border text-muted hover:border-paper hover:text-paper transition-all",filterBar.appendChild(t)});let activeFilter="all",searchQuery="";function filterCards(){let e=0;cards.forEach(t=>{const o=!searchQuery||t.dataset.title.includes(searchQuery)||t.dataset.summary.includes(searchQuery)||t.dataset.tech.includes(searchQuery),r="all"===activeFilter||t.dataset.tech.includes(activeFilter),a=o&&r;t.style.display=a?"":"none",a&&e++}),document.getElementById("count-label").textContent=`${e} project${1!==e?"s":""}`,document.getElementById("no-results").classList.toggle("hidden",e>0)}document.getElementById("search").addEventListener("input",e=>{searchQuery=e.target.value.toLowerCase().trim(),filterCards()}),filterBar.addEventListener("click",e=>{const t=e.target.closest(".filter-btn");if(!t)return;activeFilter=t.dataset.filter,document.querySelectorAll(".filter-btn").forEach(e=>{const t=e.dataset.filter===activeFilter;e.className=`filter-btn font-mono text-xs px-3 py-2 rounded border transition-all ${t?"border-accent text-accent":"border-border text-muted hover:border-paper hover:text-paper"}`}),filterCards()});</script>
+{% endblock %}
